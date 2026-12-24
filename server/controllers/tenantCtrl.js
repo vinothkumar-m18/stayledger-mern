@@ -1,5 +1,4 @@
 import Room from '../models/Room.js';
-import User from '../models/Room.js';
 import Tenant from '../models/Tenant.js';
 
 export const getTenants = async (req, res)=>{
