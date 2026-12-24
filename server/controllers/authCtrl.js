@@ -50,7 +50,7 @@ export const loginOwner = async (req, res)=>{
         if(!isMatch){
             return res.status(401).json({message:'Invalid email or password'});
         }
-        res.status(200).json({
+        return res.status(200).json({
             token:signToken(user._id),
             user:{
                 id:user._id,
