@@ -3,7 +3,7 @@ import Tenant from '../models/Tenant.js';
 
 export const getTenants = async (req, res)=>{
     try{
-        const {status, search} = req.query;
+        const {status, search} = req.query || {};
         const filter = {};
 
         if(status && status !== 'All'){
@@ -27,7 +27,7 @@ export const getTenants = async (req, res)=>{
 
 export const createTenant = async (req, res)=>{
     try{
-        const {name, phone, roomId, securityDeposit = 0, checkInDate} = req.body;
+        const {name, phone, roomId, securityDeposit = 0, checkInDate} = req.body || {};
         if(!name || !phone || !roomId){
             return res.status(400).json({message:'name, phone, and roomId are required'});
         }

@@ -11,7 +11,7 @@ export const getRooms = async (req, res)=>{
 
 export const createRoom = async (req, res)=>{
     try{
-        const {roomNumber, floor, totalBeds, rentPerBed, lastMeterReading = 0} = req.body;        
+        const {roomNumber, floor, totalBeds, rentPerBed, lastMeterReading = 0} = req.body || {};        
         if(!roomNumber || floor === undefined || !totalBeds || rentPerBed === undefined){
             return res.status(400).json({message:'roomNumber, floor, totalBeds and rentPerBed are required'});
         }

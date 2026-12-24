@@ -8,7 +8,7 @@ const signToken = (id) =>{
 
 export const registerOwner = async (req, res) => {
     try{
-        const {name, pgName, email, password} = req.body;
+        const {name, pgName, email, password} = req.body || {};
         if(!name || !pgName || ! email || !password){
             return res.status(400).json({message:'All fields are required'});
         }
@@ -38,7 +38,7 @@ export const registerOwner = async (req, res) => {
 };
 export const loginOwner = async (req, res)=>{
     try{
-        const {email, password} = req.body;
+        const {email, password} = req.body || {};
         if(!email || !password){
             return res.status(400).json({message:'All fields are required'});
         }
