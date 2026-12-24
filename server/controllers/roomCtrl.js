@@ -27,10 +27,13 @@ export const createRoom = async (req, res)=>{
             return res.status(400).json({message:'Numeric fields must contain valid numbers'});
         }
         const normalizedRoomNumber = String(roomNumber).trim();
-        const exists = await Room.find({roomNumber:normalizedRoomNumber});
+        const exists = await Room.findOne({roomNumber:normalizedRoomNumber});
+        const count = await Room.countDocuments({});
+        console.log('Current room count:', count);   
         if(exists){
             return res.status(400).json({message:'Room number already exists'});
         }
+        // Add temporarily in your createRoom controller, before Room.create():
         const room = await Room.create({
             roomNumber:normalizedRoomNumber,
             floor:Number(floor),
