@@ -16,7 +16,7 @@ export const registerOwner = async (req, res) => {
         if(exists){
             return res.status(400).json({message:'Email is already registered'});
         }
-        const hashedPassword = bcrypt.hash(password, 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
         const user = await User.create({
             name, 
             pgName,
