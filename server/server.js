@@ -4,6 +4,8 @@ import cors from 'cors';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import roomRoutes from './routes/roomRoutes.js';
+import tenantRoutes from './routes/tenantRoutes.js';
+
 const app = express();
 
 app.use(cors());
@@ -14,7 +16,10 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
-app.use('api/rooms', roomRoutes);
+app.use('/api/rooms', roomRoutes);
+app.use('/api/tenants', tenantRoutes);
+
+
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
