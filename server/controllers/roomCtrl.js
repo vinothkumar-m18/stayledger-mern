@@ -5,7 +5,7 @@ export const getRooms = async (req, res)=>{
         const rooms = await Room.find().sort({floor:1, roomNumber:1});
         return res.status(200).json(rooms);
     }catch(err){
-        res.status(500).json({message:'Failed to load rooms', error:err.message});
+        return res.status(500).json({message:'Failed to load rooms', error:err.message});
     }
 };
 
@@ -39,8 +39,8 @@ export const createRoom = async (req, res)=>{
             rentPerBed:Number(rentPerBed),
             lastMeterReading:Number(lastMeterReading)
         });
-        res.status(201).json(room);
+        return res.status(201).json(room);
     }catch(err){
-        res.status(500).json({message:'Failed to create room', error:err.message});
+        return res.status(500).json({message:'Failed to create room', error:err.message});
     }
 };
