@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
 const signToken = (id) =>{
-    jwt.sign({id}, process.env.JWT_SECRET, {ecpiresIn:'7d'});    
+    jwt.sign({id}, process.env.JWT_SECRET, {expiresIn:'7d'});    
 };
 
 export const registerOwner = async (req, res) => {
